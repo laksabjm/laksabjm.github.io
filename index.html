@@ -3,7 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Aplikasi Google Apps Script</title>
+
+  <!-- Ganti "Nama Aplikasi Anda" dengan judul aplikasi kustom -->
+  <title>LAKSA Kemenag Banjarmasin</title>
+
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Akses Nama Aplikasi Anda secara cepat dan responsif melalui GitHub Pages." />
+  <meta name="keywords" content="aplikasi web, google apps script, github pages, web app" />
+  <meta name="author" content="Nama Anda atau Organisasi" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Facebook / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:title" content="Nama Aplikasi Anda" />
+  <meta property="og:description" content="Akses Nama Aplikasi Anda secara cepat dan responsif melalui GitHub Pages." />
+  <meta property="og:url" content="https://<username-github>.github.io/<nama-repositori>/" />
+  <meta property="og:image" content="https://<username-github>.github.io/<nama-repositori>/og-image.png" />
+
+  <!-- Twitter / X Card Preview -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Nama Aplikasi Anda" />
+  <meta name="twitter:description" content="Akses Nama Aplikasi Anda secara cepat dan responsif melalui GitHub Pages." />
+  <meta name="twitter:image" content="https://<username-github>.github.io/<nama-repositori>/og-image.png" />
+
+  <!-- Favicon (SVG bawaan + opsi PNG/ICO) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2338bdf8'/%3E%3Cpath fill='%23090d16' d='M20 22h24v6H20zm0 10h24v6H20zm0 10h14v6H20z'/%3E%3C/svg%3E" />
+  <!-- Jika ingin menggunakan file gambar sendiri, upload ke repo lalu aktifkan baris di bawah: -->
+  <!-- <link rel="icon" type="image/png" href="favicon.png" /> -->
+  <!-- <link rel="apple-touch-icon" href="apple-touch-icon.png" /> -->
+
   <style>
     * {
       margin: 0;
@@ -15,17 +44,18 @@
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: #ffffff;
+      background-color: #090d16;
+      color: #f1f5f9;
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    /* Layar overlay loading */
+    /* Layar overlay loading tema gelap */
     #loading-screen {
       position: fixed;
       inset: 0;
       width: 100%;
       height: 100%;
-      background-color: #ffffff;
+      background-color: #090d16;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -41,19 +71,26 @@
       pointer-events: none;
     }
 
-    /* Animasi spinner */
+    /* Animasi spinner tema gelap */
     .spinner {
       width: 44px;
       height: 44px;
-      border: 4px solid #e5e7eb;
-      border-top-color: #2563eb;
+      border: 4px solid #1e293b;
+      border-top-color: #38bdf8;
       border-radius: 50%;
       animation: spin 0.85s linear infinite;
     }
 
+    .app-loading-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: #f8fafc;
+      letter-spacing: 0.2px;
+    }
+
     .loading-text {
-      font-size: 14px;
-      color: #4b5563;
+      font-size: 13px;
+      color: #94a3b8;
       letter-spacing: 0.2px;
     }
 
@@ -74,14 +111,17 @@
       margin: 0;
       padding: 0;
       overflow: hidden;
+      background-color: #090d16;
       z-index: 1;
     }
   </style>
 </head>
 <body>
-  <!-- Animasi Loading -->
+  <!-- Animasi Loading Tema Gelap -->
   <div id="loading-screen" aria-live="polite">
     <div class="spinner"></div>
+    <!-- Ganti "Nama Aplikasi Anda" dengan judul aplikasi kustom -->
+    <p class="app-loading-title">Nama Aplikasi Anda</p>
     <p class="loading-text">Memuat aplikasi...</p>
   </div>
 
